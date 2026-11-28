@@ -1487,10 +1487,18 @@
       + '<button type="button" class="cdel" data-dk="' + kind + '" data-di="' + i + '" aria-label="' + esc(p.name) + ' 목록에서 지우기" title="목록에서 지우기">×</button>'
       + '</div>';
   }
+  function nextCatColor(kind) {
+    var list = listOf(kind), used = {};
+    list.forEach(function (x) { used[String(x.color || '').toLowerCase()] = 1; });
+    for (var i = 0; i < PALETTE.length; i++) {
+      if (!used[PALETTE[i].toLowerCase()]) { return PALETTE[i]; }
+    }
+    return PALETTE[list.length % PALETTE.length];
+  }
   function catAddHTML(kind, ph) {
     var list = listOf(kind);
     return '<div class="cadd">'
-      + '<input type="color" class="csw" id="catCol-' + kind + '" value="' + PALETTE[list.length % PALETTE.length] + '" aria-label="새 ' + catLabel(kind) + ' 색">'
+      + '<input type="color" class="csw" id="catCol-' + kind + '" value="' + nextCatColor(kind) + '" aria-label="새 ' + catLabel(kind) + ' 색">'
       + '<input type="text" id="catName-' + kind + '" maxlength="24" placeholder="' + ph + '" aria-label="새 ' + catLabel(kind) + ' 이름" autocomplete="off">'
       + '<button type="button" class="btn primary" data-ak="' + kind + '">추가</button>'
       + '</div>';

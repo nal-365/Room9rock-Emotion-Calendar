@@ -550,7 +550,7 @@
     <div class="dlg-body">
       <label class="f">
         <span>작업 이름</span>
-        <input id="fTitle" maxlength="80" placeholder="예: 브로콜리 이모티콘 32종" autocomplete="off">
+        <input id="fTitle" maxlength="80" placeholder="예: 겨울 손글씨 스티커" autocomplete="off">
       </label>
       <div class="frow2">
         <label class="f">
@@ -837,20 +837,12 @@
     var now = Date.now();
     return [
       {
-        id: 'ex1', title: '브로콜리 이모티콘 32종', platform: '카카오톡', status: '심사중',
-        submitDate: addDays(todayISO(), -3), releaseDate: '',
-        price: 0, qty: 0,
-        url: '',
-        note: '32컷 제안을 마치고 심사 결과를 기다리는 중이에요. 상태를 바꾸면 이 카드에 바로 보여요.',
-        sample: true, ts: now
-      },
-      {
         id: 'ex2', title: '겨울 손글씨 스티커', platform: '네이버 OGQ', status: '판매중',
         submitDate: addDays(todayISO(), -24), releaseDate: addDays(todayISO(), -9),
         price: 2200, qty: 12,
         url: '',
         note: '출시하고 열흘 동안 12건 팔렸어요. 단가 2,200원 × 12건 = 26,400원으로 수익이 자동 계산돼요.',
-        sample: true, ts: now - 1
+        sample: true, ts: now
       }
     ];
   }
@@ -884,7 +876,10 @@
     var items = [];
     arr.forEach(function (raw2) {
       var it = sanitizeItem(raw2);
-      if (it) { items.push(it); }
+      if (!it) { return; }
+      /* 이전 배포본에서 저장된 첫 예시 카드는 더 이상 보여 주지 않는다 */
+      if (it.sample && it.id === 'ex1') { return; }
+      items.push(it);
     });
     var ui = (o && o.ui) || {};
     S = {

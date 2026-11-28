@@ -479,14 +479,17 @@
     .cal-grid{grid-auto-rows:minmax(82px,1fr)}
     .cchip{font-size:8px}
   }
-  /* 아주 좁은 화면 — 상단 버튼 이름을 짧게 하고 간격을 줄여 한 줄에 넣는다 */
+  /* 아주 좁은 화면 — 상단 버튼 간격과 크기를 줄여 한 줄에 넣는다 */
   @media (max-width:480px){
-    .cat-full{display:none}
-    .cat-mini{display:inline}
     .top-acts{gap:5px}
     .top-acts .btn{padding:8px 10px;font-size:12px;border-radius:10px}
     .top-acts .btn.manage{padding:8px 9px;font-size:11.5px}
     .top-acts .btn.icon{width:34px;height:34px;font-size:17px}
+  }
+  /* 380px 이하 — 관리 버튼 이름을 '＋ 플랫폼·상태'로 줄여 ＋ 새 작업 추가 자리를 지킨다 */
+  @media (max-width:380px){
+    .cat-full{display:none}
+    .cat-mini{display:inline}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}

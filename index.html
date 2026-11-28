@@ -208,18 +208,35 @@
   .sample-note b{font-weight:800;color:var(--blue-ink)}
 
   /* ── 달력 ──────────────────────────────── */
-  .cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
-  .cal-week span{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#A9BBD8}
-  .cal-week .sun{color:#D08A7A}
-  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-  .cell{
-    min-height:104px;border:1px dashed var(--dash);border-radius:12px;background:#FBFDFF;
-    padding:5px 6px 7px;display:flex;flex-direction:column;gap:3px;min-width:0;
-    cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;
+  /* 플래너 월간 달력과 같은 방식 — 칸 사이 틈새(gap) 없이 1px 점선으로만 나누고,
+     둥근 모서리는 격자 전체 바깥 테두리에만 준다(칸마다 라운드 없음) */
+  .cal-frame{
+    background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 1px 3px rgba(58,104,190,.06);
   }
-  .cell:hover{border-color:#BBD3F3;background:#F7FAFF;box-shadow:0 4px 12px rgba(58,104,190,.07)}
-  .cell.out{background:transparent;border-color:transparent;cursor:default;box-shadow:none}
-  .cell.today{border-color:#A9C4F5;background:linear-gradient(180deg,#F2F7FF,#FFFFFF);box-shadow:0 0 0 3px rgba(74,125,255,.09)}
+  .cal-week{
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:0;
+    background:#F7FAFF;border-bottom:1px solid var(--line);
+  }
+  .cal-week span{
+    text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#A9BBD8;
+    padding:7px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .cal-week .sun{color:#D08A7A}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;grid-auto-rows:minmax(104px,1fr)}
+  .cell{
+    position:relative;background:#fff;padding:6px 7px 8px;display:flex;flex-direction:column;gap:3px;
+    min-width:0;cursor:pointer;
+    border-right:1px dashed var(--dash);border-bottom:1px dashed var(--dash);
+    transition:background .14s,box-shadow .14s;
+  }
+  .cell:nth-child(7n){border-right:0}
+  .cell:nth-last-child(-n+7){border-bottom:0}
+  .cell:hover{background:#F7FAFF}
+  .cell.out{background:#F8FAFD;cursor:default}
+  .cell.out:hover{background:#F8FAFD}
+  .cell.today{background:#F2F7FF;box-shadow:inset 0 0 0 2px rgba(74,125,255,.55);z-index:1}
+  .cell:focus-visible{outline:2px solid rgba(74,125,255,.55);outline-offset:-2px}
   .cell-top{display:flex;align-items:center;gap:4px;min-height:18px}
   .dn{font-size:11.5px;font-weight:800;color:#55688C;font-variant-numeric:tabular-nums}
   .cell.sun .dn{color:#C97B6B}
@@ -420,10 +437,10 @@
     .head-mid{grid-column:1/-1;order:3;justify-content:space-between;margin:0}
     .mon-label{flex:1;min-width:0;font-size:13.5px}
     .head-right{justify-self:end}
-    .cal-week{gap:4px;margin-bottom:4px}
-    .cal-week span{font-size:9.5px}
-    .cal-grid{gap:4px}
-    .cell{min-height:88px;padding:3px 3px 5px;border-radius:9px;gap:2px}
+    .cal-frame{border-radius:12px}
+    .cal-week span{font-size:9.5px;padding:5px 0}
+    .cal-grid{grid-auto-rows:minmax(88px,1fr)}
+    .cell{padding:4px 4px 5px;gap:2px}
     .dn{font-size:10px}
     .cell.today .dn{padding:0 3px}
     .cell-items{gap:2px}
@@ -461,7 +478,7 @@
     .toast{bottom:60px}
   }
   @media (max-width:390px){
-    .cell{min-height:82px}
+    .cal-grid{grid-auto-rows:minmax(82px,1fr)}
     .cchip{font-size:8px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -575,10 +592,12 @@
     </div>
 
     <div id="calWrap">
-      <div class="cal-week" aria-hidden="true">
-        <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span class="sun">일</span>
+      <div class="cal-frame">
+        <div class="cal-week" aria-hidden="true">
+          <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span class="sun">일</span>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="월간 작업 달력"></div>
       </div>
-      <div class="cal-grid" id="calGrid" role="grid" aria-label="월간 작업 달력"></div>
       <p class="cal-note" id="calNote"></p>
     </div>
 

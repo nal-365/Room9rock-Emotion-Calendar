@@ -106,6 +106,9 @@
   .btn.danger{background:#FDECEC;border-color:#F3C9C4;color:#B4433B}
   .btn.danger:hover{background:#FBE0DE;color:#9E3A33;border-color:#EDB6AF}
   .btn.icon{width:40px;height:40px;padding:0;font-size:19px;font-weight:800;letter-spacing:.05em;color:#5A6E92}
+  .btn.manage{font-size:12.5px;color:#4A5F85;background:#F7FAFF;border-color:#D9E4F6;box-shadow:none}
+  .btn.manage:hover{background:var(--blue-soft);color:var(--blue-ink);border-color:#BCD3F6}
+  .cat-mini{display:none}
 
   /* ── 메뉴 ──────────────────────────────── */
   .menu-wrap{position:relative}
@@ -150,13 +153,7 @@
   .frow{display:flex;align-items:flex-start;gap:9px;min-width:0}
   .frow>.lab{flex:0 0 40px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#A9BBD8;padding-top:6px}
   .chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
-  .fmanage{
-    display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--line-strong);
-    background:transparent;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:800;
-    color:#8AA2C6;white-space:nowrap;transition:background .13s,border-color .13s,color .13s;
-  }
-  .fmanage:hover{background:var(--blue-soft);border-color:#BCD3F6;color:var(--blue-ink)}
-  .fhin{font-size:11px;line-height:1.5;color:var(--muted);align-self:center}
+  .fhin{font-size:11px;line-height:1.5;color:var(--muted)}
   .fchip{
     display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#FBFDFF;
     border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;color:#42557A;
@@ -422,6 +419,7 @@
     .topbar{padding:12px 0}
     .top-acts{width:100%;gap:6px}
     .top-acts .pill{display:none}
+    .top-acts .btn.manage{flex:0 0 auto}
     .top-acts .btn.primary{flex:1}
     .top-acts .btn.icon{width:38px}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 9px}
@@ -481,6 +479,15 @@
     .cal-grid{grid-auto-rows:minmax(82px,1fr)}
     .cchip{font-size:8px}
   }
+  /* 아주 좁은 화면 — 상단 버튼 이름을 짧게 하고 간격을 줄여 한 줄에 넣는다 */
+  @media (max-width:480px){
+    .cat-full{display:none}
+    .cat-mini{display:inline}
+    .top-acts{gap:5px}
+    .top-acts .btn{padding:8px 10px;font-size:12px;border-radius:10px}
+    .top-acts .btn.manage{padding:8px 9px;font-size:11.5px}
+    .top-acts .btn.icon{width:34px;height:34px;font-size:17px}
+  }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
@@ -509,6 +516,9 @@
     </div>
     <div class="top-acts">
       <span class="pill">브라우저 로컬 저장 전용</span>
+      <button type="button" class="btn manage" id="catBtn" aria-label="플랫폼 · 상태 관리">
+        <span class="cat-full">＋ 플랫폼 · 상태 관리</span><span class="cat-mini" aria-hidden="true">＋ 플랫폼·상태</span>
+      </button>
       <button type="button" class="btn primary" id="addBtn">＋ 새 작업 추가</button>
       <div class="menu-wrap">
         <button type="button" class="btn icon" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-label="더보기 메뉴">⋯</button>
@@ -555,13 +565,7 @@
       <span class="lab">상태</span>
       <div class="chips" id="statChips"></div>
     </div>
-    <div class="frow">
-      <span class="lab"></span>
-      <div class="chips">
-        <button type="button" class="fmanage" id="catBtn">＋ 플랫폼 · 상태 관리</button>
-        <span class="fhin" id="catHint" hidden>플랫폼·상태 이름을 먼저 정해 두면 작업을 등록할 때 골라 쓸 수 있어요</span>
-      </div>
-    </div>
+    <p class="fhin" id="catHint" hidden>플랫폼·상태 이름을 먼저 정해 두면 작업을 등록할 때 골라 쓸 수 있어요 — 위 <b>＋ 플랫폼 · 상태 관리</b>에서 정해요.</p>
   </section>
 
   <p class="sample-note" id="sampleNote" hidden></p>
@@ -728,7 +732,7 @@
         <h3>플랫폼 · 상태</h3>
         <ul>
           <li>위의 <b>플랫폼 · 상태 칩</b>을 누르면 그것들만 모아 볼 수 있어요.</li>
-          <li><b>＋ 플랫폼 · 상태 관리</b>(또는 ⋯ 메뉴)에서 목록을 직접 만들고 지울 수 있어요. 색은 파스텔 중에서 골라 정할 수 있고, 추가한 목록은 백업 파일에도 함께 담겨요.</li>
+          <li><b>＋ 플랫폼 · 상태 관리</b>(오른쪽 위 ＋ 새 작업 추가 바로 왼쪽, 또는 ⋯ 메뉴)에서 목록을 직접 만들고 지울 수 있어요. 색은 파스텔 중에서 골라 정할 수 있고, 추가한 목록은 백업 파일에도 함께 담겨요.</li>
           <li>목록에서 지워도 그동안 적은 작업은 그대로 남아요. 그 작업의 이름은 작업을 열어 다른 플랫폼·상태로 바꿀 수 있어요.</li>
           <li>목록에 없는 이름도 그냥 적으면 돼요. 적은 이름은 다음 입력의 추천에 함께 나와요.</li>
         </ul>
@@ -775,25 +779,24 @@
      ══════════════════════════════════════════ */
   var KEY = 'room9rock.contentcal.public.v1';
 
+  /* 기본 목록은 카카오·네이버 플랫폼 2개와 상태 4개만 둔다 */
   var DEF_PLATFORMS = [
     { name: '카카오톡',   color: '#FBE49B' },
-    { name: '네이버 OGQ', color: '#B9E3CE' },
-    { name: 'LINE',       color: '#CFE8A6' },
-    { name: '크라우드픽', color: '#CBB9EF' },
-    { name: '스마트스토어', color: '#B8DDF2' },
-    { name: '릿툰',       color: '#C7DDF7' },
-    { name: '기타',       color: '#DAD8D2' }
+    { name: '네이버 OGQ', color: '#B9E3CE' }
   ];
   var DEF_STATUSES = [
     { name: '기획',   color: '#EDE7DA' },
     { name: '제작중', color: '#FBC79C' },
     { name: '심사중', color: '#CBB9EF' },
-    { name: '판매중', color: '#A9DCC4' },
-    { name: '보류',   color: '#DAD8D2' }
+    { name: '판매중', color: '#A9DCC4' }
   ];
+  /* 예전 배포본의 기본 목록에만 있던 이름 — 저장값에 남아 있어도 지금 기본으로는 쓰지 않는다 */
+  var RETIRED_PLATS = ['LINE', '크라우드픽', '스마트스토어', '릿툰', '기타'];
+  var RETIRED_STATS = ['보류'];
+  var SCHEMA_V = 3;
   var PALETTE = ['#B9E3CE','#FBE49B','#FAC9D6','#FBC79C','#CFE8A6','#B8DDF2','#CBB9EF','#DAD8D2','#C7DDF7','#F3B9A8','#E3C7F2','#CBD8CA'];
 
-  var S = { v: 2, items: [], plats: copyDefaults(DEF_PLATFORMS), stats: copyDefaults(DEF_STATUSES), ui: { view: 'cal', lastPlat: '카카오톡', lastStat: '기획' } };
+  var S = { v: SCHEMA_V, items: [], plats: copyDefaults(DEF_PLATFORMS), stats: copyDefaults(DEF_STATUSES), ui: { view: 'cal', lastPlat: '카카오톡', lastStat: '기획' } };
   var filter = { plat: 'all', stat: 'all' };
   var sort = 'recent';
   var calMon = todayISO().slice(0, 7);
@@ -935,7 +938,7 @@
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
-        v: 2, items: S.items, plats: S.plats, stats: S.stats, ui: S.ui
+        v: SCHEMA_V, items: S.items, plats: S.plats, stats: S.stats, ui: S.ui
       }));
     } catch (e) {
       warnStorage();
@@ -977,6 +980,20 @@
       }
     ];
   }
+  /* 옛 기본 목록에서 빠진 이름을 저장값에서 걷어낸다.
+     그 이름을 쓰는 작업 카드가 있으면 목록에 그대로 남겨 카드가 깨지지 않게 한다. */
+  function dropRetired(list, kind, items) {
+    var retired = (kind === 'stats') ? RETIRED_STATS : RETIRED_PLATS;
+    var field = (kind === 'stats') ? 'status' : 'platform';
+    var used = {};
+    items.forEach(function (it) { if (it[field]) { used[it[field]] = 1; } });
+    var out = [];
+    list.forEach(function (p) {
+      if (retired.indexOf(p.name) >= 0 && !used[p.name]) { return; }
+      out.push(p);
+    });
+    return out;
+  }
   function uniqueIds(items) {
     var seen = {};
     items.forEach(function (it) {
@@ -991,7 +1008,7 @@
     catch (e) { warnStorage(); }
     if (raw == null) {
       S = {
-        v: 2, items: seedItems(),
+        v: SCHEMA_V, items: seedItems(),
         plats: copyDefaults(DEF_PLATFORMS), stats: copyDefaults(DEF_STATUSES),
         ui: { view: 'cal', lastPlat: '카카오톡', lastStat: '기획' }
       };
@@ -1004,7 +1021,7 @@
     try { o = JSON.parse(raw); }
     catch (e) {
       try { localStorage.setItem(KEY + '.broken.' + Date.now(), raw); } catch (e2) {}
-      S = { v: 2, items: [], plats: copyDefaults(DEF_PLATFORMS), stats: copyDefaults(DEF_STATUSES), ui: { view: 'cal', lastPlat: '카카오톡', lastStat: '기획' } };
+      S = { v: SCHEMA_V, items: [], plats: copyDefaults(DEF_PLATFORMS), stats: copyDefaults(DEF_STATUSES), ui: { view: 'cal', lastPlat: '카카오톡', lastStat: '기획' } };
       save();
       setTimeout(function () { toast('저장된 기록을 읽지 못해 새로 시작했어요. 이전 기록은 따로 보관해 두었어요.'); }, 60);
       return;
@@ -1022,8 +1039,22 @@
     var ui = (o && o.ui) || {};
     var plats = cleanCatArray(o && o.plats, 'plats');
     var stats = cleanCatArray(o && o.stats, 'stats');
+    /* 이전 배포본(v2 이하)이 저장해 둔 옛 기본값은 이때 한 번만 걷어낸다.
+       나중에 사용자가 같은 이름을 스스로 다시 넣으면 그 선택은 그대로 둔다. */
+    var fromOld = (o && typeof o.v === 'number' ? o.v : 1) < SCHEMA_V;
+    var retired = false;
+    if (fromOld && plats) {
+      var plats2 = dropRetired(plats, 'plats', items);
+      if (plats2.length !== plats.length) { retired = true; }
+      plats = plats2.length ? plats2 : copyDefaults(DEF_PLATFORMS);
+    }
+    if (fromOld && stats) {
+      var stats2 = dropRetired(stats, 'stats', items);
+      if (stats2.length !== stats.length) { retired = true; }
+      stats = stats2.length ? stats2 : copyDefaults(DEF_STATUSES);
+    }
     S = {
-      v: 2,
+      v: SCHEMA_V,
       items: uniqueIds(items),
       plats: plats || copyDefaults(DEF_PLATFORMS),
       stats: stats || copyDefaults(DEF_STATUSES),
@@ -1036,7 +1067,7 @@
     /* 예전 저장값(v1)에는 목록이 없다 — 작업이 쓰는 이름을 목록에 살려 둔다 */
     ensureListed(S.plats, S.items, 'platform', 'plats');
     ensureListed(S.stats, S.items, 'status', 'stats');
-    if (dropped || !plats || !stats) { save(); }
+    if (dropped || retired || !plats || !stats) { save(); }
   }
 
   /* ══════════════════════════════════════════

@@ -526,7 +526,6 @@
       <div class="menu-wrap">
         <button type="button" class="btn icon" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-label="더보기 메뉴">⋯</button>
         <div class="menu" id="moreMenu" hidden role="menu" aria-label="더보기">
-          <button type="button" role="menuitem" data-act="cats">플랫폼 · 상태 관리</button>
           <button type="button" role="menuitem" data-act="export">JSON으로 내보내기</button>
           <button type="button" role="menuitem" data-act="import">JSON 가져오기</button>
           <button type="button" role="menuitem" data-act="help">사용법</button>
@@ -735,7 +734,7 @@
         <h3>플랫폼 · 상태</h3>
         <ul>
           <li>위의 <b>플랫폼 · 상태 칩</b>을 누르면 그것들만 모아 볼 수 있어요.</li>
-          <li><b>＋ 플랫폼 · 상태 관리</b>(오른쪽 위 ＋ 새 작업 추가 바로 왼쪽, 또는 ⋯ 메뉴)에서 목록을 직접 만들고 지울 수 있어요. 색은 파스텔 중에서 골라 정할 수 있고, 추가한 목록은 백업 파일에도 함께 담겨요.</li>
+          <li><b>＋ 플랫폼 · 상태 관리</b>(오른쪽 위 ＋ 새 작업 추가 바로 왼쪽)에서 목록을 직접 만들고 지울 수 있어요. 색은 파스텔 중에서 골라 정할 수 있고, 추가한 목록은 백업 파일에도 함께 담겨요.</li>
           <li>목록에서 지워도 그동안 적은 작업은 그대로 남아요. 그 작업의 이름은 작업을 열어 다른 플랫폼·상태로 바꿀 수 있어요.</li>
           <li>목록에 없는 이름도 그냥 적으면 돼요. 적은 이름은 다음 입력의 추천에 함께 나와요.</li>
         </ul>
@@ -1741,8 +1740,7 @@
       if (!b) { return; }
       var act = b.getAttribute('data-act');
       closeMenu();
-      if (act === 'cats') { openCat(); }
-      else if (act === 'export') { exportJSON(); }
+      if (act === 'export') { exportJSON(); }
       else if (act === 'import') { $('#importFile').click(); }
       else if (act === 'help') { openHelp(); }
     });

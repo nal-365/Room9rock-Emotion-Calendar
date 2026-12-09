@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="방구석 작업실 캘린더">
 <title>방구석 작업실 · 이모티콘 콘텐츠 캘린더</title>
-<meta name="description" content="이모티콘·스티커·속지처럼 만든 것의 제출일과 출시일을 한 달 달력에 모으고, 단가 × 판매 건수로 수익까지 한눈에 보는 무료 웹툴.">
+<meta name="description" content="이모티콘·스티커·속지처럼 만든 것의 제안일과 출시일을 한 달 달력에 모으고, 단가 × 판매 건수로 수익까지 한눈에 보는 무료 웹툴.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="방구석 작업실 | 이모티콘 콘텐츠 캘린더">
-<meta property="og:description" content="제출일·출시일을 한 달 달력에, 단가 × 판매 건수로 수익까지 — 설치 없이 브라우저에서">
+<meta property="og:description" content="제안일·출시일을 한 달 달력에, 단가 × 판매 건수로 수익까지 — 설치 없이 브라우저에서">
 <meta property="og:url" content="https://nal-365.github.io/Room9rock-Emotion-Calendar/">
 <meta property="og:image" content="https://nal-365.github.io/Room9rock-Emotion-Calendar/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="방구석 작업실">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="방구석 작업실 | 이모티콘 콘텐츠 캘린더">
-<meta name="twitter:description" content="제출일·출시일을 한 달 달력에, 수익까지 한눈에">
+<meta name="twitter:description" content="제안일·출시일을 한 달 달력에, 수익까지 한눈에">
 <meta name="twitter:image" content="https://nal-365.github.io/Room9rock-Emotion-Calendar/og-image.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="shortcut icon" type="image/png" href="favicon.png">
@@ -250,7 +250,7 @@
     transition:box-shadow .13s,transform .13s;
   }
   .cchip:hover{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-  /* 제출일은 플랫폼 색을 흠뻑 묽힌 면, 출시일은 색을 꽉 채운 면 */
+  /* 제안일은 플랫폼 색을 흠뻑 묽힌 면, 출시일은 색을 꽉 채운 면 */
   .cchip.sub{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),var(--c,#DAD8D2)}
   .cchip .ck{
     flex:none;border-radius:3px;padding:0 3px;margin-top:1px;font-size:8px;line-height:1.6;
@@ -514,7 +514,7 @@
       </span>
       <div>
         <h1>방구석 작업실 · 이모티콘 콘텐츠 캘린더</h1>
-        <p>제출일과 출시일을 한 달 달력에, 수익까지 한눈에</p>
+        <p>제안일과 출시일을 한 달 달력에, 수익까지 한눈에</p>
       </div>
     </div>
     <div class="top-acts">
@@ -589,7 +589,7 @@
         <span class="sortwrap" id="sortWrap" hidden>
           <label class="sr-only" for="sortSel">정렬</label>
           <select id="sortSel">
-            <option value="recent">최신 제출순</option>
+            <option value="recent">최신 제안순</option>
             <option value="old">오래된 순</option>
             <option value="revenue">수익 높은순</option>
           </select>
@@ -637,7 +637,7 @@
       </div>
       <div class="frow2">
         <label class="f">
-          <span>제출일</span>
+          <span>제안일</span>
           <input type="date" id="fSub">
         </label>
         <label class="f">
@@ -718,16 +718,16 @@
       <div>
         <h3>달력</h3>
         <ul>
-          <li>날짜 칸의 <b>칩</b>은 그날 <b>제출</b>(묽은 칩)한 작업과 <b>출시</b>(진한 칩)한 작업이에요. 칩을 누르면 바로 고칠 수 있어요.</li>
-          <li>비어 있는 <b>날짜 칸을 누르면</b> 그날을 제출일로 넣은 새 작업이 열려요.</li>
+          <li>날짜 칸의 <b>칩</b>은 그날 <b>제안</b>(묽은 칩)한 작업과 <b>출시</b>(진한 칩)한 작업이에요. 칩을 누르면 바로 고칠 수 있어요.</li>
+          <li>비어 있는 <b>날짜 칸을 누르면</b> 그날을 제안일로 넣은 새 작업이 열려요.</li>
           <li>위의 <b>‹ ›</b>로 달을 넘기고, <b>오늘</b>을 누르면 이번 달로 돌아와요.</li>
         </ul>
       </div>
       <div>
         <h3>목록</h3>
         <ul>
-          <li>플랫폼·상태·제출일·출시일·단가·판매 건수·수익을 한 줄씩 모아 봐요. 줄 끝의 <b>✎</b>로 수정, <b>✕</b>로 삭제해요.</li>
-          <li><b>최신 제출순 / 오래된 순 / 수익 높은순</b>으로 정렬을 바꿀 수 있어요.</li>
+          <li>플랫폼·상태·제안일·출시일·단가·판매 건수·수익을 한 줄씩 모아 봐요. 줄 끝의 <b>✎</b>로 수정, <b>✕</b>로 삭제해요.</li>
+          <li><b>최신 제안순 / 오래된 순 / 수익 높은순</b>으로 정렬을 바꿀 수 있어요.</li>
         </ul>
       </div>
       <div>
@@ -1323,7 +1323,7 @@
       var tip = y + '년 ' + m + '월 ' + d + '일';
       if (list.length) {
         tip += ' — ' + list.map(function (e) {
-          return e.it.title + '(' + e.kinds.map(function (k) { return k === 'rel' ? '출시' : '제출'; }).join('·') + ')';
+          return e.it.title + '(' + e.kinds.map(function (k) { return k === 'rel' ? '출시' : '제안'; }).join('·') + ')';
         }).join(', ');
       }
 
@@ -1334,10 +1334,10 @@
         list.forEach(function (e) {
           var rel = e.kinds.indexOf('rel') >= 0;
           var sub = e.kinds.indexOf('sub') >= 0;
-          var label = (rel && sub) ? '제출·출시' : (rel ? '출시' : '제출');
+          var label = (rel && sub) ? '제안·출시' : (rel ? '출시' : '제안');
           var chipTip = label + ' · ' + (e.it.platform || '플랫폼 없음') + ' · ' + (e.it.status || '상태 없음')
             + ' · ' + e.it.title
-            + (e.it.submitDate ? ' (제출 ' + dayText(e.it.submitDate) + ')' : '')
+            + (e.it.submitDate ? ' (제안 ' + dayText(e.it.submitDate) + ')' : '')
             + (e.it.releaseDate ? ' (출시 ' + dayText(e.it.releaseDate) + ')' : '');
           cell += '<button type="button" class="cchip ' + (rel ? 'rel' : 'sub') + '" data-edit="' + esc(e.it.id) + '" style="--c:' + platColor(e.it.platform) + '" title="' + esc(chipTip) + '">'
             + '<span class="ck">' + label + '</span><span class="nm">' + esc(e.it.title) + '</span></button>';
@@ -1354,11 +1354,11 @@
 
     var note = $('#calNote');
     if (!S.items.length) {
-      note.innerHTML = '<span>아직 작업이 없어요 — <b>＋ 새 작업 추가</b>로 첫 작업을 넣으면 제출일·출시일이 달력에 찍혀요.</span><button type="button" class="btn primary" data-add="1" style="padding:6px 11px;font-size:12px">＋ 첫 작업 추가</button>';
+      note.innerHTML = '<span>아직 작업이 없어요 — <b>＋ 새 작업 추가</b>로 첫 작업을 넣으면 제안일·출시일이 달력에 찍혀요.</span><button type="button" class="btn primary" data-add="1" style="padding:6px 11px;font-size:12px">＋ 첫 작업 추가</button>';
     } else if (!rows.length) {
       note.innerHTML = '<span>조건에 맞는 작업이 없어요 — 위 필터를 <b>전체</b>로 돌려 보세요.</span>';
     } else {
-      note.innerHTML = '<span>칩을 누르면 수정 · 빈 날짜 칸을 누르면 그날 제출일로 새 작업</span>';
+      note.innerHTML = '<span>칩을 누르면 수정 · 빈 날짜 칸을 누르면 그날 제안일로 새 작업</span>';
     }
   }
 
@@ -1367,12 +1367,12 @@
     if (!rows.length) {
       box.innerHTML = S.items.length
         ? '<div class="empty"><b>조건에 맞는 작업이 없어요.</b>위 필터를 ‘전체’로 돌려 보세요.</div>'
-        : '<div class="empty"><b>아직 작업이 없어요.</b>이모티콘·스티커·속지처럼 만든 것을 등록하면<br>제출일·출시일과 수익이 한 줄씩 모여요.<button type="button" class="btn primary" data-add="1">＋ 첫 작업 추가</button></div>';
+        : '<div class="empty"><b>아직 작업이 없어요.</b>이모티콘·스티커·속지처럼 만든 것을 등록하면<br>제안일·출시일과 수익이 한 줄씩 모여요.<button type="button" class="btn primary" data-add="1">＋ 첫 작업 추가</button></div>';
       return;
     }
     var html = '<div class="ltable" role="table" aria-label="작업 목록">'
       + '<div class="lhead" role="row" aria-hidden="true">'
-      + '<span>플랫폼</span><span>상태</span><span>작업</span><span>제출일</span><span>출시일</span><span>단가·판매</span><span>수익</span><span class="h-acts">관리</span>'
+      + '<span>플랫폼</span><span>상태</span><span>작업</span><span>제안일</span><span>출시일</span><span>단가·판매</span><span>수익</span><span class="h-acts">관리</span>'
       + '</div>';
     html += rows.map(function (it) {
       var r = revOf(it);
@@ -1386,7 +1386,7 @@
         + '<span class="badge lp" role="cell" style="--c:' + platColor(it.platform) + '" title="플랫폼">' + esc(it.platform || '플랫폼 없음') + '</span>'
         + '<span class="badge stat ls" role="cell" style="--c:' + statColor(it.status) + '" title="상태">' + esc(it.status || '상태 없음') + '</span>'
         + '<div class="lname" role="cell"><div class="ltop"><b title="' + esc(it.title) + '">' + esc(it.title) + '</b>' + (it.sample ? '<em class="tag-sample">예시</em>' : '') + '</div>' + second + '</div>'
-        + '<div class="ld sub' + (it.submitDate ? '' : ' none') + '" role="cell"><i>제출</i>' + dayText(it.submitDate) + '</div>'
+        + '<div class="ld sub' + (it.submitDate ? '' : ' none') + '" role="cell"><i>제안</i>' + dayText(it.submitDate) + '</div>'
         + '<div class="ld rel' + (it.releaseDate ? '' : ' none') + '" role="cell"><i>출시</i>' + dayText(it.releaseDate) + '</div>'
         + '<div class="lsale" role="cell" title="단가 ' + won(it.price) + ' · 판매 ' + (Number(it.qty) || 0) + '건"><b' + (it.price > 0 ? '' : ' class="none"') + '>' + won(it.price) + '</b><small>' + (Number(it.qty) || 0) + '건</small></div>'
         + '<div class="lrev' + (r > 0 ? '' : ' zero') + '" role="cell" title="누적 수익 ' + won(r) + '"><b>' + won(r) + '</b></div>'
